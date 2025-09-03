@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Owner Dashboard - Smart Café</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+        h1 {
+            color: #444;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        th {
+            background-color: #f7f7f7;
+        }
+        #note {
+            color: green;
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📊 Owner Dashboard</h1>
+    <div id="note">🔄 Auto-refreshing every 5 seconds...</div>
+
+    <table id="orders_table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Table Number</th>
+                <th>Order Details</th>
+                <th>Total Items</th>
+                <th>Total Price (₹)</th>
+                <th>Date</th>
+                <th>Time</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Orders will be loaded here dynamically -->
+        </tbody>
+    </table>
+
+    <script>
+        function fetchOrders() {
+            fetch("/api/orders")
+                .then(res => res.json())
+                .then(data => {
+                    const tableBody = document.querySelector("#orders_table tbody");
+                    tableBody.innerHTML = "";  // Clear existing rows
+
+                    data.orders.forEach(order => {
+                        const row = document.createElement("tr");
+
+                        const itemsList = order.order_details.map(item => `<li>${item}</li>`).join("");
+
+                        row.innerHTML = `
+                            <td>${order.id}</td>
+                            <td>${order.table_number}</td>
+                            <td><ul>${itemsList}</ul></td>
+                            <td>${order.total_items}</td>
+                            <td>₹${order.total_price}</td>
+                            <td>${order.order_date}</td>
+                            <td>${order.order_time}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                })
+                .catch(err => {
+                    console.error("Failed to fetch orders:", err);
+                });
+        }
+
+        // Initial fetch + refresh every 5 sec
+        fetchOrders();
+        setInterval(fetchOrders, 5000);
+    </script>
+</body>
+</html>

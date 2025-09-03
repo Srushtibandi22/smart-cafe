@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Smart Café Full Menu 🍽️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0') center/cover fixed;
+      margin: 0;
+      padding: 0;
+      color: #4a2f1a;
+    }
+    .overlay {
+      background: rgba(255, 248, 240, 0.9);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      margin: 10px 0 20px;
+      font-size: 2rem;
+    }
+    .table-input {
+      max-width: 400px;
+      margin: 0 auto 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .table-input input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #c8ad9b;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    section {
+      max-width: 800px;
+      margin: auto;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      margin: 30px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .card {
+      background: #fffbee;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      flex: 1 1 calc(50% - 15px);
+      min-width: 260px;
+    }
+    .card h3 {
+      margin: 0 0 10px;
+      font-weight: 500;
+      font-size: 1.1rem;
+    }
+    .card label {
+      display: block;
+      margin: 5px 0;
+      font-weight: 500;
+    }
+    .card input,
+    .card select {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d7c4b0;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    .confirm-row {
+      text-align: center;
+      margin: 40px 0;
+    }
+    .confirm-btn {
+      background-color: #8bc34a;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: background 0.3s ease;
+    }
+    .confirm-btn:hover {
+      background-color: #7cb342;
+    }
+
+    @media (max-width: 600px) {
+      .cards {
+        flex-direction: column;
+      }
+      .card {
+        flex: 1 1 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay">
+    <h1>Smart Café Full Menu 🍽️</h1>
+
+    <div class="table-input">
+      <label for="table_number"><strong>Table Number:</strong></label>
+      <input type="text" id="table_number" placeholder="Enter Table Number" />
+    </div>
+
+    <section>
+      <div class="section-title">☕ Beverages</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Coffee – ₹50</h3>
+          <label>Quantity:</label><input type="number" id="coffee_qty" min="0" value="0" />
+          <label>Sugar:</label><input type="number" id="sugar" min="0" max="5" value="1" />
+          <label>Milk:</label>
+          <select id="milk">
+            <option>Regular</option>
+            <option>Low-fat</option>
+            <option>Almond</option>
+          </select>
+        </div>
+        <div class="card">
+          <h3>Tea – ₹30</h3>
+          <label>Quantity:</label><input type="number" id="tea_qty" min="0" value="0" />
+        </div>
+        <div class="card">
+          <h3>Juice – ₹60</h3>
+          <label>Quantity:</label><input type="number" id="juice_qty" min="0" value="0" />
+        </div>
+        <div class="card">
+          <h3>Milkshake – ₹90</h3>
+          <label>Quantity:</label><input type="number" id="shake_qty" min="0" value="0" />
+        </div>
+        <div class="card">
+          <h3>Water Bottle – ₹20</h3>
+          <label>Quantity:</label><input type="number" id="water_qty" min="0" value="0" />
+        </div>
+      </div>
+
+      <div class="section-title">🍕 Pizza</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Veg Pizza – ₹150</h3>
+          <label>Quantity:</label><input type="number" id="veg_pizza_qty" min="0" value="0" />
+        </div>
+        <div class="card">
+          <h3>Non-Veg Pizza – ₹180</h3>
+          <label>Quantity:</label><input type="number" id="nonveg_pizza_qty" min="0" value="0" />
+        </div>
+      </div>
+
+      <div class="section-title">🍔 Snacks</div>
+      <div class="cards">
+        <div class="card">
+          <h3>Burger – ₹120</h3>
+          <label>Quantity:</label><input type="number" id="burger_qty" min="0" value="0" />
+        </div>
+        <div class="card">
+          <h3>Fries – ₹80</h3>
+          <label>Quantity:</label><input type="number" id="fries_qty" min="0" value="0" />
+        </div>
+        <div class="card">
+          <h3>Cake Piece – ₹60</h3>
+          <label>Quantity:</label><input type="number" id="cake_qty" min="0" value="0" />
+        </div>
+      </div>
+    </section>
+
+    <div class="confirm-row">
+      <button class="confirm-btn" onclick="confirmOrder()">✅ Confirm Order</button>
+    </div>
+  </div>
+
+  <script>
+    function confirmOrder() {
+      let order = [], total = 0;
+      const table = document.getElementById('table_number').value;
+      if (!table) { return alert('❌ Please enter table number'); }
+
+      const coffeeQty = parseInt(document.getElementById('coffee_qty').value);
+      if (coffeeQty > 0) {
+        const sugar = document.getElementById('sugar').value;
+        const milk = document.getElementById('milk').value;
+        order.push(`${coffeeQty} x Coffee (Sugar:${sugar}, Milk:${milk}) - ₹${coffeeQty * 50}`);
+        total += coffeeQty * 50;
+      }
+
+      const items = [
+        {id: 'tea_qty', name: 'Tea', price: 30},
+        {id: 'juice_qty', name: 'Juice', price: 60},
+        {id: 'shake_qty', name: 'Milkshake', price: 90},
+        {id: 'water_qty', name: 'Water Bottle', price: 20},
+        {id: 'veg_pizza_qty', name: 'Veg Pizza', price: 150},
+        {id: 'nonveg_pizza_qty', name: 'Non-Veg Pizza', price: 180},
+        {id: 'burger_qty', name: 'Burger', price: 120},
+        {id: 'fries_qty', name: 'Fries', price: 80},
+        {id: 'cake_qty', name: 'Cake Piece', price: 60}
+      ];
+
+      items.forEach(item => {
+        const qty = parseInt(document.getElementById(item.id).value);
+        if (qty > 0) {
+          order.push(`${qty} x ${item.name} - ₹${qty * item.price}`);
+          total += qty * item.price;
+        }
+      });
+
+      if (!order.length) return alert('❌ Select at least 1 item');
+
+      if (!confirm(`🧾 Confirm your order:\n\n${order.join('\n')}\n\nTotal: ₹${total}`)) return;
+
+      fetch('/order', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({items: order, total, table_number: table})
+      })
+      .then(res => res.json())
+      .then(data => {
+        if (data.error) return alert('❌ ' + data.error);
+        const now = new Date();
+        fetch('/bill', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({
+            items: order,
+            total,
+            table_number: table,
+            order_date: now.toLocaleDateString(),
+            order_time: now.toLocaleTimeString()
+          })
+        })
+        .then(r => r.text()).then(html => {
+          const win = window.open('', '_blank');
+          win.document.write(html);
+        });
+      })
+      .catch(err => { console.error(err); alert('❌ Something went wrong'); });
+    }
+  </script>
+</body>
+</html>
